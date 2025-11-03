@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mood Tracker | MindMate</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" href="assets/logo.png">
+
+  </head>
+  <body>
+    <h1>How are you feeling today? 🌈</h1>
+    <div class="mood-container">
+  <button onclick="showMoodResponse('happy'); playMoodMusic('happy'); saveMood('happy');">😊 Happy</button>
+  <button onclick="showMoodResponse('sad'); playMoodMusic('sad'); saveMood('sad');">😔 Sad</button>
+  <button onclick="showMoodResponse('stressed'); playMoodMusic('stressed'); saveMood('stressed');">😣 Stressed</button>
+  <button onclick="showMoodResponse('angry'); playMoodMusic('angry'); saveMood('angry');">😡 Angry</button>
+  <button onclick="showMoodResponse('tired'); playMoodMusic('tired'); saveMood('tired');">😴 Tired</button>
+</div>
+
+
+    <p id="moodResponse" class="response"></p>
+
+    <script src="script.js"></script>
+  </body>
+  <nav class="navbar">
+  <h2>🧠 MindMate</h2>
+  <div class="nav-links">
+    <a href="index.html">🏠 Home</a>
+    <a href="mood.html">💬 Mood</a>
+    <a href="history.html">📊 History</a>
+  </div>
+</nav>
+
+</html>

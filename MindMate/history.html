@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mood History | MindMate</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+
+  </head>
+  <body>
+    <h1>Your Mood History 📅</h1>
+
+    <canvas id="moodChart" width="400" height="200"></canvas>
+    <ul id="moodList"></ul>
+
+    <button onclick="window.location.href='index.html'">🏠 Back to Home</button>
+
+    <script>
+      // Get saved moods
+      const moodHistory = JSON.parse(localStorage.getItem("moodHistory")) || [];
+      const list = document.getElementById("moodList");
+
+      // Display mood history text
+      if (moodHistory.length === 0) {
+        list.innerHTML = "<p>No moods recorded yet 😅</p>";
+      } else {
+        moodHistory.forEach((entry) => {
+          const li = document.createElement("li");
+          li.textContent = `${entry.date} — ${entry.mood.toUpperCase()} `;
+          list.appendChild(li);
+        });
+      }
+
+      // Convert moods to chart data
+      const labels = moodHistory.map((entry) => entry.date);
+      const data = moodHistory.map((entry) => {
+        switch (entry.mood) {
+          case "happy": return 5;
+          case "tired": return 4;
+          case "stressed": return 3;
+          case "sad": return 2;
+          case "angry": return 1;
+          default: return 0;
+        }
+      });
+
+      // Draw chart
+      if (moodHistory.length > 0) {
+        const ctx = document.getElementById("moodChart").getContext("2d");
+        new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: "Mood Level Over Time",
+                data: data,
+                borderColor: "#fff",
+                backgroundColor: "rgba(255,255,255,0.3)",
+                fill: true,
+                tension: 0.3,
+              },
+            ],
+          },
+          options: {
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 5,
+                ticks: {
+                  stepSize: 1,
+                  callback: function (value) {
+                    const moods = ["", "Angry", "Sad", "Stressed", "Tired", "Happy"];
+                    return moods[value];
+                  },
+                },
+              },
+            },
+          },
+        });
+      }
+    </script>
+  </body>
+  <nav class="navbar">
+  <h2>🧠 MindMate</h2>
+  <div class="nav-links">
+    <a href="index.html">🏠 Home</a>
+    <a href="mood.html">💬 Mood</a>
+    <a href="history.html">📊 History</a>
+  </div>
+</nav>
+
+</html>
